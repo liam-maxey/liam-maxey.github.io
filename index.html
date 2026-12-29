@@ -3,168 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>liam maxey — a personal homepage</title>
-<meta name="description" content="The personal homepage of Liam Maxey, technical generalist. Linux, self-hosting, networking, hardware, and contact.">
+<meta name="description" content="Liam Maxey is a CompTIA Security+ certified computer science student focused on server security, vulnerability management, log analysis, and defensive security in an internet-facing home lab.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c5eff'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='3'%3E%3Crect x='14' y='14' width='36' height='14' rx='2'/%3E%3Crect x='14' y='36' width='36' height='14' rx='2'/%3E%3Cpath d='M20 21h2m-2 22h2m12-22h10m-10 22h10'/%3E%3C/g%3E%3C/svg%3E">
+<title>Liam Maxey — Server Security &amp; Vulnerability Management</title>
 <style>
+  :root {
+    --bg: oklch(0.985 0.004 95);
+    --fg: oklch(0.22 0.012 255);
+    --line: oklch(0.82 0.012 255);
+    --accent: oklch(0.48 0.19 255);
+  }
+  * { box-sizing: border-box; }
   body {
-    font-family: "Courier New", Courier, monospace;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #202020;
-    background: #fdfdf8;
-    max-width: 44em;
-    margin: 1.5em auto;
-    padding: 0 1em;
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 "Trebuchet MS", Arial, sans-serif;
   }
-  pre {
-    font-family: "Courier New", Courier, monospace;
-    font-size: 12px;
-    line-height: 1.15;
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  p { max-width: 70ch; margin: 0 0 1rem; }
+  .page { width: min(100% - 40px, 1180px); margin: auto; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: end;
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .wordmark {
+    margin: 0;
     overflow-x: auto;
-    margin: 0 0 1em 0;
+    font: 11px/1.2 "Courier New", Courier, monospace;
   }
-  h1, h2, h3 { font-size: 1em; font-weight: bold; }
-  h2 { margin-top: 2em; }
-  h2:before { content: "## "; color: #777; }
-  a { color: #0645ad; }
-  a:visited { color: #6b3fa0; }
-  a:hover { color: #b00000; }
-  hr { border: 0; border-top: 1px dashed #bbb; margin: 2em 0; }
-  table { border-collapse: collapse; width: 100%; }
-  td, th { text-align: left; vertical-align: top; padding: 0.3em 1em 0.3em 0; }
-  th { border-bottom: 1px solid #999; font-weight: bold; }
-  td { border-bottom: 1px dotted #ccc; }
-  .meta { color: #666; }
-  ul { padding-left: 1.4em; }
-  li { margin-bottom: 0.3em; }
-  .footer { color: #666; font-size: 0.9em; margin-top: 3em; }
+  .role { margin: 24px 0 0; font-weight: 700; }
+  .hero-meta { margin: 0; }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.65fr) minmax(0, 2.35fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .side-nav { position: sticky; top: 0; padding: 32px 0; background: var(--bg); }
+  .side-nav ul, .contact-list { margin: 0; padding: 0; list-style: none; }
+  .side-nav li { border-bottom: 1px solid var(--line); }
+  .side-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .side-nav a:hover { color: var(--accent); }
+
+  main { min-width: 0; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+  h2 { margin: 0 0 24px; font-size: 1.25rem; line-height: 1.4; }
+  h3 { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; }
+  dl { margin: 0; }
+  dd { margin: 0; }
+  dt { font-weight: 700; }
+  .evidence { margin-top: 28px; }
+  .evidence-row, .skill-group {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.55fr) minmax(0, 2fr);
+    gap: 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .project, .credential { padding: 20px 0; border-top: 1px solid var(--line); }
+  .project:first-of-type, .credential:first-of-type { padding-top: 0; border-top: 0; }
+  .project p, .credential p { margin: 0; }
+
+  .contact-list li {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    min-height: 52px;
+    border-top: 1px solid var(--line);
+  }
+  .contact-list a, footer a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+  footer { padding: 32px 0 48px; }
+  footer p { margin: 0; }
+
+  @media (max-width: 800px) {
+    .page { width: min(100% - 32px, 1180px); }
+    .hero, .content-grid { grid-template-columns: 1fr; }
+    .hero { gap: 24px; padding: 40px 0 32px; }
+    .content-grid { gap: 0; }
+    .side-nav { position: static; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .side-nav ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
+    .side-nav li { border: 0; }
+    section { padding: 32px 0; }
+  }
+  @media (max-width: 520px) {
+    .wordmark { font-size: 9px; }
+    .evidence-row, .skill-group { grid-template-columns: 1fr; gap: 6px; }
+    .contact-list li { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+  }
   @media (prefers-color-scheme: dark) {
-    body { background: #1b1b18; color: #d8d8d0; }
-    a { color: #8ab4f8; }
-    a:visited { color: #c5a3f0; }
-    a:hover { color: #ff9a8a; }
-    .meta, .footer { color: #9a9a90; }
-    h2:before { color: #9a9a90; }
-    th { border-bottom-color: #777; }
-    td { border-bottom-color: #444; }
-    hr { border-top-color: #555; }
-  }
-  @media print {
-    body { background: #fff; color: #000; max-width: none; }
-    a { color: #000; text-decoration: none; }
+    :root {
+      --bg: oklch(0.22 0.008 95);
+      --fg: oklch(0.91 0.008 95);
+      --line: oklch(0.39 0.012 95);
+      --accent: oklch(0.76 0.12 245);
+    }
   }
 </style>
 </head>
 <body id="top">
-
-<pre>
- _ _
+<div class="page">
+  <header class="hero">
+    <div>
+      <pre class="wordmark" role="img" aria-label="Liam Maxey"> _ _
 | (_)__ _ _ __    _ __  __ ___ _____ _  _
 | | / _` | '  \  | '  \/ _` \ \ / -_) || |
 |_|_\__,_|_|_|_| |_|_|_\__,_/_\_\___|\_, |
-                                     |__/
-</pre>
+                                     |__/</pre>
+      <p class="role">Server Security &amp; Vulnerability Management</p>
+    </div>
+    <p class="hero-meta">
+      <strong>CompTIA Security+ certified</strong><br>
+      B.S. Computer Science student<br>
+      Linux · Windows Server · Nmap · Wireshark
+    </p>
+  </header>
 
-<p>
-  <strong>liam maxey</strong> &mdash; technical generalist<br>
-  <span class="meta">linux &middot; self-hosting &middot; networking &middot; hardware</span>
-</p>
+  <div class="content-grid">
+    <nav class="side-nav" aria-label="Page sections">
+      <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#home-lab">home lab</a></li>
+        <li><a href="#projects">other projects</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#education">education</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
 
-<p>
-  [ <a href="#about">about</a> ]
-  [ <a href="#experience">experience</a> ]
-  [ <a href="#projects">projects</a> ]
-  [ <a href="#skills">skills</a> ]
-  [ <a href="#contact">contact</a> ]
-</p>
+    <main>
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">about</h2>
+        <p>
+          I’m a computer science student and Security+ certified practitioner focused on
+          <strong>server security, vulnerability management, and defensive investigation</strong>.
+          Most of my practical knowledge comes from building, breaking, securing, and repairing
+          my own systems.
+        </p>
+        <p>
+          My internet-facing home lab gives me continuous hands-on exposure to real unsolicited
+          network traffic. I review logs, inspect packets, investigate SSH and web-based attack
+          activity, remediate vulnerabilities, and adjust firewall and router configurations to
+          reduce unnecessary exposure.
+        </p>
+        <p>
+          I also build and repair computers, phones, and laptops, and I design hardware projects
+          such as a custom keyboard PCB. I like understanding systems from the network connection
+          down to the component level.
+        </p>
+      </section>
 
-<hr>
+      <section id="home-lab" aria-labelledby="lab-heading">
+        <h2 id="lab-heading">featured work: internet-facing server security lab</h2>
+        <h3>A live environment for defensive security practice</h3>
+        <p>
+          I administer a virtualized home lab running Linux servers and Windows Server systems.
+          Because parts of the environment are reachable from the internet, I have to balance
+          service functionality with exposure reduction, monitoring, and ongoing remediation.
+        </p>
+        <dl class="evidence">
+          <div class="evidence-row">
+            <dt>Assess</dt>
+            <dd>Use Nmap to identify open ports, exposed services, and changes in attack surface; close unnecessary exposure and verify the result with follow-up scans.</dd>
+          </div>
+          <div class="evidence-row">
+            <dt>Investigate</dt>
+            <dd>Use Wireshark, system logs, and SIEM/IDS telemetry to inspect network traffic and investigate suspicious connections, SSH activity, and web-based probing.</dd>
+          </div>
+          <div class="evidence-row">
+            <dt>Remediate</dt>
+            <dd>Scan for vulnerabilities, apply configuration changes, and retest affected systems to confirm that identified weaknesses have been addressed.</dd>
+          </div>
+          <div class="evidence-row">
+            <dt>Defend</dt>
+            <dd>Harden firewall and router configurations, restrict unnecessary access, and preserve required services while reducing the available attack surface.</dd>
+          </div>
+        </dl>
+      </section>
 
-<h2 id="about">about</h2>
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">other technical projects</h2>
+        <article class="project">
+          <h3>Custom keyboard</h3>
+          <p>
+            Designed a PCB and had it manufactured, then soldered the microcontroller, diodes,
+            and switches to build a fully working keyboard from scratch.
+          </p>
+        </article>
+        <article class="project">
+          <h3>Computer builds &amp; repair</h3>
+          <p>
+            Build custom PCs and repair computers, phones, and laptops, including component-level
+            troubleshooting and hardware work.
+          </p>
+        </article>
+        <article class="project">
+          <h3>Self-hosting &amp; systems</h3>
+          <p>
+            Run Linux-based services and home-lab infrastructure while developing practical
+            experience in system administration, networking, virtualization, and secure configuration.
+          </p>
+        </article>
+      </section>
 
-<p>
-  I'm a technical generalist with years of hands-on computer experience.
-  Most of what I know comes from building, breaking, and fixing things
-  myself: running Linux systems, self-hosting services on my home lab,
-  messing with networks, and dabbling in penetration testing.
-</p>
+      <section id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">skills &amp; tools</h2>
+        <dl>
+          <div class="skill-group">
+            <dt>Systems</dt>
+            <dd>Linux server administration · Windows Server · virtualization · self-hosting · secure configuration</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Security</dt>
+            <dd>Vulnerability scanning and remediation · firewall/router hardening · SIEM/IDS log monitoring · SSH and web attack investigation · attack-surface reduction</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Tools</dt>
+            <dd>Nmap · Wireshark · system and security logs</dd>
+          </div>
+          <div class="skill-group">
+            <dt>Hardware</dt>
+            <dd>PCB design · soldering · microcontroller projects · PC building · phone and laptop repair</dd>
+          </div>
+        </dl>
+      </section>
 
-<p class="meta">
-  On the hardware side I build and repair computers, phones, and laptops,
-  and I've designed my own PCBs &mdash; including a custom keyboard I
-  built from scratch, soldering on the microcontroller, diodes, and
-  switches myself. I like understanding how things work all the way down.
-</p>
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">education &amp; certification</h2>
+        <article class="credential">
+          <h3>Bachelor of Science in Computer Science</h3>
+          <p>Currently enrolled</p>
+        </article>
+        <article class="credential">
+          <h3>CompTIA Security+</h3>
+          <p>Certified October 20, 2026</p>
+        </article>
+      </section>
 
-<h2 id="experience">experience</h2>
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">contact</h2>
+        <p>Email is the best way to reach me. You can also find my work and professional profile through the links below.</p>
+        <ul class="contact-list">
+          <li>
+            <span>email</span>
+            <span>liammaxey [at] proton [dot] me</span>
+          </li>
+          <li>
+            <span>linkedin</span>
+            <a href="https://www.linkedin.com/in/liam-maxey-642357426/" target="_blank" rel="noopener noreferrer">Liam Maxey on LinkedIn</a>
+          </li>
+          <li>
+            <span>github</span>
+            <a href="https://github.com/liam-maxey" target="_blank" rel="noopener noreferrer">github.com/liam-maxey</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
 
-<table>
-  <tr>
-    <th>when</th>
-    <th>what</th>
-  </tr>
-  <tr>
-    <td>2023&ndash;2026</td>
-    <td>
-      <strong>Service industry work</strong><br>
-      <span class="meta">Customer-facing roles in a fast-paced environment.</span>
-    </td>
-  </tr>
-  <tr>
-    <td>ongoing</td>
-    <td>
-      <strong>Independent technical work</strong>, self-directed<br>
-      <span class="meta">Linux system administration, self-hosting, home lab
-      infrastructure, networking, and hardware repair &mdash; see projects below.</span>
-    </td>
-  </tr>
-</table>
-
-<h2 id="projects">projects</h2>
-
-<ul>
-  <li>
-    <strong>custom keyboard</strong> &mdash; designed my own PCB and had it
-    manufactured, then soldered on a microcontroller, diodes, and switches
-    to build a fully working keyboard from scratch.
-  </li>
-  <li>
-    <strong>home lab</strong> &mdash; a self-hosted setup running Linux
-    servers and services; my playground for networking, system
-    administration, and penetration testing practice.
-  </li>
-  <li>
-    <strong>computer builds &amp; repair</strong> &mdash; custom PC builds,
-    plus component-level repair of phones and laptops.
-  </li>
-</ul>
-
-<h2 id="skills">skills</h2>
-
-<p>
-linux / system administration / self-hosting / networking / penetration testing /
-  PCB design / soldering / microcontroller projects / PC building / phone &amp; laptop repair
-</p>
-
-<h2 id="contact">contact</h2>
-
-<p>
-  The best way to reach me is email. I usually reply within a day or two.
-</p>
-
-<ul>
-  <li>email: liammaxey [at] proton [dot] me</li>
-  <li>linkedin: <a href="https://www.linkedin.com/in/liam-maxey-642357426/">linkedin.com/in/liam-maxey</a></li>
-  <li>github: <a href="https://github.com/liam-maxey">github.com/liam-maxey</a></li>
-</ul>
-
-<hr>
-
-<p class="footer">
-  &copy; 2026 liam maxey &middot; last updated: 2026-11-09 &middot;
-  no javascript, no cookies, no tracking &middot; hand-written html &amp; css &middot;
-  <a href="#top">back to top</a>
-</p>
-
+  <footer>
+    <p>
+      &copy; 2026 liam maxey · last updated: 2026-12-28 ·
+      no javascript, no cookies, no tracking · hand-written html &amp; css ·
+      <a href="#top">back to top</a>
+    </p>
+  </footer>
+</div>
 </body>
 </html>
